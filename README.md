@@ -20,6 +20,40 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Environment Variables
+
+The app needs the two public Supabase variables listed in
+[`.env.example`](./.env.example). They are validated at startup by
+`src/libs/env.ts`.
+
+### Local development
+
+1. Copy the example file and fill in your own values:
+
+   ```bash
+   cp .env.example .env.local
+   ```
+
+2. Set `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` in
+   `.env.local`.
+
+3. Start the dev server with `npm run dev`.
+
+Real `.env*` files are ignored by Git; only `.env.example` is tracked. Never
+commit credentials.
+
+### Production on Vercel
+
+Add the same two variables in **Vercel → Project → Settings → Environment
+Variables**, scoped to the environments you need (Production, Preview and/or
+Development), then redeploy. Vercel injects them at build time.
+
+Only browser-safe values may use the `NEXT_PUBLIC_` prefix. A Supabase
+`service_role` key or any other server secret must never be exposed to the
+client: keep it unprefixed, store it only in the server environment, and use it
+exclusively from server-side code. Row Level Security (RLS) must remain enabled
+because the anon key is public by design.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:
