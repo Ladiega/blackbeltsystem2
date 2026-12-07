@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { ArrowLeft, Save } from "lucide-react";
 import Link from "next/link";
 import { supabase } from "@/libs/supabase";
-import { ORDEN_CINTURONES } from "@/libs/types";
+import { GRADOS, ORDEN_CINTURONES } from "@/libs/types";
 
 export default function NuevoAlumno() {
   const router = useRouter();
@@ -20,7 +20,7 @@ export default function NuevoAlumno() {
     email: "",
     eps: "",
     color_cinturon: "blanco",
-    grado: "1",
+    grado: "0",
   });
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
@@ -58,108 +58,141 @@ export default function NuevoAlumno() {
   }
 
   return (
-    <div className="max-w-2xl mx-auto">
-      <div className="mb-6 md:mb-8">
-        <Link
-          href="/alumnos"
-          className="inline-flex items-center gap-2 text-zinc-400 hover:text-white transition-colors mb-4"
-        >
-          <ArrowLeft className="w-4 h-4" />
-          Volver a la lista
-        </Link>
-        <h1 className="text-2xl md:text-3xl font-bold text-white">Nuevo Alumno</h1>
-      </div>
+    <div className="mx-auto max-w-2xl">
+      <Link
+        href="/alumnos"
+        className="label inline-flex items-center gap-2 transition-colors hover:text-foreground"
+      >
+        <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.75} />
+        Volver a alumnos
+      </Link>
 
-      <form onSubmit={handleSubmit} className="bg-[#27272a] rounded-xl border border-zinc-800 p-4 md:p-6 space-y-5">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-5">
-          <div>
-            <label className="block text-sm font-medium text-zinc-300 mb-2">Nombre *</label>
-            <input
-              type="text"
-              name="nombre"
-              value={form.nombre}
-              onChange={handleChange}
-              className="w-full bg-zinc-800 border border-zinc-700 rounded-lg px-4 py-3 text-white placeholder-zinc-500 focus:outline-none focus:border-red-500 transition-colors"
-              required
-            />
-          </div>
-          <div>
-            <label className="block text-sm font-medium text-zinc-300 mb-2">Apellido *</label>
-            <input
-              type="text"
-              name="apellido"
-              value={form.apellido}
-              onChange={handleChange}
-              className="w-full bg-zinc-800 border border-zinc-700 rounded-lg px-4 py-3 text-white placeholder-zinc-500 focus:outline-none focus:border-red-500 transition-colors"
-              required
-            />
-          </div>
-        </div>
+      <header className="mt-6 border-b border-border pb-6">
+        <p className="eyebrow">Registro</p>
+        <h1 className="page-title mt-2">Nuevo alumno</h1>
+        <p className="mt-2 text-sm text-muted">
+          Completa la información básica y el nivel actual en la academia.
+        </p>
+      </header>
 
-        <div>
-          <label className="block text-sm font-medium text-zinc-300 mb-2">Número de Identificación *</label>
-          <input
-            type="text"
-            name="identificacion"
-            value={form.identificacion}
-            onChange={handleChange}
-            className="w-full bg-zinc-800 border border-zinc-700 rounded-lg px-4 py-3 text-white placeholder-zinc-500 focus:outline-none focus:border-red-500 transition-colors"
-            required
-          />
-        </div>
+      <form onSubmit={handleSubmit}>
+        <fieldset className="border-b border-border py-6">
+          <legend className="label mb-4">Datos personales</legend>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-5">
-          <div>
-            <label className="block text-sm font-medium text-zinc-300 mb-2">Celular</label>
-            <input
-              type="tel"
-              name="celular"
-              value={form.celular}
-              onChange={handleChange}
-              className="w-full bg-zinc-800 border border-zinc-700 rounded-lg px-4 py-3 text-white placeholder-zinc-500 focus:outline-none focus:border-red-500 transition-colors"
-            />
-          </div>
-          <div>
-            <label className="block text-sm font-medium text-zinc-300 mb-2">Email</label>
-            <input
-              type="email"
-              name="email"
-              value={form.email}
-              onChange={handleChange}
-              className="w-full bg-zinc-800 border border-zinc-700 rounded-lg px-4 py-3 text-white placeholder-zinc-500 focus:outline-none focus:border-red-500 transition-colors"
-            />
-          </div>
-        </div>
-
-        <div>
-          <label className="block text-sm font-medium text-zinc-300 mb-2">EPS</label>
-          <select
-            name="eps"
-            value={form.eps}
-            onChange={handleChange}
-            className="w-full bg-zinc-800 border border-zinc-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-red-500 transition-colors"
-          >
-            <option value="">Selecciona una EPS</option>
-            <option value="SURA">SURA</option>
-            <option value="Sanitas">Sanitas</option>
-            <option value="Compensar">Compensar</option>
-            <option value="EPS Sur">EPS Sur</option>
-            <option value="Nueva EPS">Nueva EPS</option>
-            <option value="Coomeva">Coomeva</option>
-            <option value="Famisanar">Famisanar</option>
-          </select>
-        </div>
-
-        <div className="border-t border-zinc-700 pt-5">
-          <p className="text-sm text-zinc-400 mb-4">Nivel en la academia</p>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-5">
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
             <div>
-              <label className="block text-sm font-medium text-zinc-300 mb-2">Cinturón</label>
+              <label htmlFor="nombre" className="label mb-2 block">
+                Nombre *
+              </label>
+              <input
+                id="nombre"
+                type="text"
+                name="nombre"
+                value={form.nombre}
+                onChange={handleChange}
+                className="field"
+                required
+              />
+            </div>
+
+            <div>
+              <label htmlFor="apellido" className="label mb-2 block">
+                Apellido *
+              </label>
+              <input
+                id="apellido"
+                type="text"
+                name="apellido"
+                value={form.apellido}
+                onChange={handleChange}
+                className="field"
+                required
+              />
+            </div>
+          </div>
+
+          <div className="mt-5">
+            <label htmlFor="identificacion" className="label mb-2 block">
+              Número de identificación *
+            </label>
+            <input
+              id="identificacion"
+              type="text"
+              name="identificacion"
+              value={form.identificacion}
+              onChange={handleChange}
+              className="field font-mono"
+              required
+            />
+          </div>
+
+          <div className="mt-5 grid grid-cols-1 gap-5 md:grid-cols-2">
+            <div>
+              <label htmlFor="celular" className="label mb-2 block">
+                Celular
+              </label>
+              <input
+                id="celular"
+                type="tel"
+                name="celular"
+                value={form.celular}
+                onChange={handleChange}
+                className="field font-mono"
+              />
+            </div>
+
+            <div>
+              <label htmlFor="email" className="label mb-2 block">
+                Correo
+              </label>
+              <input
+                id="email"
+                type="email"
+                name="email"
+                value={form.email}
+                onChange={handleChange}
+                className="field"
+              />
+            </div>
+          </div>
+
+          <div className="mt-5">
+            <label htmlFor="eps" className="label mb-2 block">
+              EPS
+            </label>
+            <select
+              id="eps"
+              name="eps"
+              value={form.eps}
+              onChange={handleChange}
+              className="field"
+            >
+              <option value="">Selecciona una EPS</option>
+              <option value="SURA">SURA</option>
+              <option value="Sanitas">Sanitas</option>
+              <option value="Compensar">Compensar</option>
+              <option value="EPS Sur">EPS Sur</option>
+              <option value="Nueva EPS">Nueva EPS</option>
+              <option value="Coomeva">Coomeva</option>
+              <option value="Famisanar">Famisanar</option>
+            </select>
+          </div>
+        </fieldset>
+
+        <fieldset className="border-b border-border py-6">
+          <legend className="label mb-4">Nivel en la academia</legend>
+
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+            <div>
+              <label htmlFor="color_cinturon" className="label mb-2 block">
+                Cinturón
+              </label>
               <select
+                id="color_cinturon"
                 name="color_cinturon"
                 value={form.color_cinturon}
                 onChange={handleChange}
-                className="w-full bg-zinc-800 border border-zinc-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-red-500 transition-colors"
+                className="field"
               >
                 {ORDEN_CINTURONES.map((c) => (
                   <option key={c.color} value={c.color}>
@@ -168,48 +201,49 @@ export default function NuevoAlumno() {
                 ))}
               </select>
             </div>
+
             <div>
-              <label className="block text-sm font-medium text-zinc-300 mb-2">Grado</label>
+              <label htmlFor="grado" className="label mb-2 block">
+                Grado
+              </label>
               <select
+                id="grado"
                 name="grado"
                 value={form.grado}
                 onChange={handleChange}
-                className="w-full bg-zinc-800 border border-zinc-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-red-500 transition-colors"
+                className="field font-mono"
               >
-                <option value="1">1° Grado</option>
-                <option value="2">2° Grado</option>
-                <option value="3">3° Grado</option>
-                <option value="4">4° Grado</option>
+                {GRADOS.map((grado) => (
+                  <option key={grado} value={grado}>
+                    {grado}° Grado
+                  </option>
+                ))}
               </select>
             </div>
           </div>
-        </div>
+        </fieldset>
 
         {error && (
-          <div className="bg-red-600/10 border border-red-600/30 rounded-lg px-4 py-3">
-            <p className="text-sm text-red-400">{error}</p>
+          <div role="alert" className="mt-5 border-l-2 border-accent bg-accent/5 px-4 py-3">
+            <p className="text-sm text-accent">{error}</p>
           </div>
         )}
 
-        <div className="flex gap-3 pt-4">
+        <div className="flex flex-col gap-3 pt-6 sm:flex-row">
           <button
             type="submit"
             disabled={!form.nombre || !form.apellido || !form.identificacion || guardando}
-            className="flex-1 flex items-center justify-center gap-2 bg-red-600 hover:bg-red-700 disabled:bg-zinc-700 disabled:cursor-not-allowed text-white px-4 py-3 rounded-lg font-medium transition-colors text-sm"
+            className="btn btn-primary flex-1"
           >
             {guardando ? (
-              <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
+              <span className="h-4 w-4 animate-spin rounded-full border-2 border-background border-t-transparent" />
             ) : (
-              <>
-                <Save className="w-5 h-5" />
-                Registrar Alumno
-              </>
+              <Save className="h-4 w-4" strokeWidth={1.75} />
             )}
+            Registrar alumno
           </button>
-          <Link
-            href="/alumnos"
-            className="px-6 py-3 rounded-lg border border-zinc-700 text-zinc-300 hover:bg-zinc-800 transition-colors text-sm"
-          >
+
+          <Link href="/alumnos" className="btn btn-secondary">
             Cancelar
           </Link>
         </div>

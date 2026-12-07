@@ -1,9 +1,10 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/contexts/AuthContext";
-import { Shield, Eye, EyeOff } from "lucide-react";
+import { Eye, EyeOff } from "lucide-react";
 
 function traducirError(mensaje?: string): string {
   if (!mensaje) return "Error al iniciar sesión";
@@ -49,24 +50,84 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#0f0f0f] flex items-center justify-center p-4">
-      <div className="w-full max-w-md">
-        <div className="text-center mb-8">
-          <div className="w-20 h-20 rounded-2xl bg-red-600 flex items-center justify-center mx-auto mb-5">
-            <Shield className="w-10 h-10 text-white" />
-          </div>
-          <h1 className="text-3xl font-bold text-white tracking-tight">BlackBeltSystem</h1>
-          <p className="text-zinc-400 mt-2">Sistema de Gestión - Academia de Jiu-Jitsu</p>
+    <div className="grid min-h-screen grid-cols-1 bg-background lg:grid-cols-[1.15fr_1fr]">
+      {/* Identidad */}
+      <section className="relative flex flex-col justify-between overflow-hidden border-b border-border bg-surface px-6 py-10 md:px-12 md:py-14 lg:border-b-0 lg:border-r">
+        <div
+          aria-hidden="true"
+          className="pattern pointer-events-none absolute -right-10 -top-8 h-32 w-64 opacity-60"
+        />
+        <div
+          aria-hidden="true"
+          className="pattern pointer-events-none absolute -bottom-10 -left-8 h-36 w-72 opacity-40"
+        />
+
+        <div className="relative">
+          <Image
+            src="/images/blackbelt-system.svg"
+            alt="Black Belt System"
+            width={350}
+            height={80}
+            className="h-auto w-[210px] md:w-[250px]"
+            priority
+          />
         </div>
 
-        <div className="bg-[#18181b] rounded-2xl border border-zinc-800 p-8">
-          <h2 className="text-xl font-semibold text-white mb-1">Iniciar Sesión</h2>
-          <p className="text-sm text-zinc-400 mb-6">Ingresa tus credenciales para acceder</p>
+        <div className="relative my-12 max-w-md lg:my-0">
+          <p className="eyebrow">Academia de Jiu-Jitsu</p>
+          <h1 className="mt-4 text-[34px] font-semibold leading-[1.05] tracking-[-0.03em] text-foreground md:text-[44px]">
+            Disciplina,
+            <br />
+            precisión
+            <br />
+            y progreso.
+          </h1>
+          <div className="mt-6 h-px w-16 bg-accent" aria-hidden="true" />
+          <p className="mt-6 max-w-sm text-sm leading-relaxed text-muted">
+            Sistema de gestión para el registro de alumnos, grados, asistencias e
+            historial deportivo de la academia.
+          </p>
+        </div>
 
-          <form onSubmit={handleSubmit} className="space-y-4">
+        <div className="relative flex items-end justify-between gap-4">
+          <p className="label">Proyecto Final SENA</p>
+          <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted">
+            Jiu-Jitsu
+          </p>
+        </div>
+      </section>
+
+      {/* Autenticación */}
+      <section className="flex items-center justify-center bg-background px-6 py-14 md:px-12">
+        <div className="w-full max-w-sm">
+          <div className="lg:hidden">
+            <Image
+              src="/images/blackbelt-icon.svg"
+              alt=""
+              width={64}
+              height={64}
+              className="mb-6 h-9 w-9"
+            />
+          </div>
+
+          <p className="eyebrow">Acceso al sistema</p>
+          <h2 className="mt-3 text-[26px] font-semibold tracking-[-0.02em] text-foreground md:text-[30px]">
+            Iniciar sesión
+          </h2>
+          <p className="mt-2 text-sm text-muted">
+            Ingresa tus credenciales para acceder al panel.
+          </p>
+
+          <form onSubmit={handleSubmit} className="mt-8 space-y-5">
             <div>
-              <label className="block text-sm font-medium text-zinc-300 mb-2">Correo</label>
+              <label
+                htmlFor="email"
+                className="label mb-2 block"
+              >
+                Correo
+              </label>
               <input
+                id="email"
                 type="email"
                 value={email}
                 onChange={(e) => {
@@ -74,16 +135,22 @@ export default function LoginPage() {
                   setError("");
                 }}
                 placeholder="admin@blackbelt.com"
-                className="w-full bg-zinc-800 border border-zinc-700 rounded-lg px-4 py-3 text-white placeholder-zinc-500 focus:outline-none focus:border-red-500 transition-colors"
-                autoFocus
+                className="field"
+                autoComplete="email"
                 required
               />
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-zinc-300 mb-2">Contraseña</label>
+              <label
+                htmlFor="clave"
+                className="label mb-2 block"
+              >
+                Contraseña
+              </label>
               <div className="relative">
                 <input
+                  id="clave"
                   type={mostrarClave ? "text" : "password"}
                   value={clave}
                   onChange={(e) => {
@@ -91,33 +158,38 @@ export default function LoginPage() {
                     setError("");
                   }}
                   placeholder="Ingresa tu contraseña"
-                  className="w-full bg-zinc-800 border border-zinc-700 rounded-lg px-4 py-3 pr-11 text-white placeholder-zinc-500 focus:outline-none focus:border-red-500 transition-colors"
+                  className="field pr-11"
+                  autoComplete="current-password"
                   required
                 />
                 <button
                   type="button"
                   onClick={() => setMostrarClave(!mostrarClave)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-white transition-colors"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-muted transition-colors hover:text-foreground"
+                  aria-label={mostrarClave ? "Ocultar contraseña" : "Mostrar contraseña"}
                 >
-                  {mostrarClave ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
+                  {mostrarClave ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                 </button>
               </div>
             </div>
 
             {error && (
-              <div className="bg-red-600/10 border border-red-600/30 rounded-lg px-4 py-3">
-                <p className="text-sm text-red-400">{error}</p>
+              <div
+                role="alert"
+                className="border-l-2 border-accent bg-accent/5 px-4 py-3"
+              >
+                <p className="text-sm text-accent">{error}</p>
               </div>
             )}
 
             <button
               type="submit"
               disabled={cargando || !email || !clave}
-              className="w-full bg-red-600 hover:bg-red-700 disabled:bg-zinc-700 disabled:cursor-not-allowed text-white py-3 rounded-lg font-medium transition-colors flex items-center justify-center gap-2"
+              className="btn btn-primary w-full"
             >
               {cargando ? (
                 <>
-                  <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                  <span className="h-4 w-4 animate-spin rounded-full border-2 border-background border-t-transparent" />
                   Verificando...
                 </>
               ) : (
@@ -125,10 +197,12 @@ export default function LoginPage() {
               )}
             </button>
           </form>
-        </div>
 
-        <p className="text-center text-xs text-zinc-600 mt-6">Proyecto Final SENA - Jiu-Jitsu</p>
-      </div>
+          <div className="mt-10 border-t border-border pt-5">
+            <p className="label">Black Belt System · SENA</p>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }

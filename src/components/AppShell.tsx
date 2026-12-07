@@ -4,6 +4,7 @@ import { useAuth } from "@/contexts/AuthContext";
 import { useRouter, usePathname } from "next/navigation";
 import { useEffect } from "react";
 import Link from "next/link";
+import { LayoutGrid, Users, UserPlus } from "lucide-react";
 import Sidebar from "@/components/Sidebar";
 import Navbar from "@/components/Navbar";
 
@@ -26,22 +27,22 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
 
   if (cargando || !isLoggedIn) {
     return (
-      <div className="min-h-screen bg-[#0f0f0f] flex items-center justify-center">
-        <div className="w-8 h-8 border-2 border-red-600 border-t-transparent rounded-full animate-spin" />
+      <div className="flex min-h-screen items-center justify-center bg-background">
+        <div className="h-8 w-8 animate-spin rounded-full border-2 border-accent border-t-transparent" />
       </div>
     );
   }
 
   return (
-    <div className="flex flex-col min-h-screen">
+    <div className="flex min-h-screen flex-col">
       <Navbar />
-      <div className="flex flex-1 overflow-hidden">
-        <div className="hidden md:block">
-          <Sidebar />
-        </div>
-        <main className="flex-1 p-4 md:p-8 overflow-auto pb-20 md:pb-8">{children}</main>
+      <div className="flex flex-1">
+        <Sidebar />
+        <main className="min-w-0 flex-1 px-4 py-8 pb-24 md:px-10 md:py-10 md:pb-10">
+          {children}
+        </main>
       </div>
-      <div className="md:hidden fixed bottom-0 left-0 right-0 bg-[#18181b] border-t border-zinc-800 z-40">
+      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-paper md:hidden">
         <MobileNav />
       </div>
     </div>
@@ -51,25 +52,27 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
 function MobileNav() {
   const pathname = usePathname();
   const links = [
-    { href: "/", label: "Inicio", icon: "📊" },
-    { href: "/alumnos", label: "Alumnos", icon: "👥" },
-    { href: "/alumnos/nuevo", label: "Nuevo", icon: "➕" },
+    { href: "/", label: "Inicio", icon: LayoutGrid },
+    { href: "/alumnos", label: "Alumnos", icon: Users },
+    { href: "/alumnos/nuevo", label: "Nuevo", icon: UserPlus },
   ];
 
   return (
-    <nav className="flex items-center justify-around h-16">
+    <nav className="flex h-16 items-center justify-around" aria-label="Navegación móvil">
       {links.map((link) => {
         const isActive = pathname === link.href;
+        const Icon = link.icon;
         return (
           <Link
             key={link.href}
             href={link.href}
-            className={`flex flex-col items-center gap-1 px-3 py-1 rounded-lg transition-colors ${
-              isActive ? "text-red-500" : "text-zinc-400"
+            aria-current={isActive ? "page" : undefined}
+            className={`flex flex-col items-center gap-1 px-3 py-1 text-[10px] font-medium transition-colors ${
+              isActive ? "text-accent" : "text-muted hover:text-foreground"
             }`}
           >
-            <span className="text-xl">{link.icon}</span>
-            <span className="text-[10px] font-medium">{link.label}</span>
+            <Icon className="h-5 w-5" strokeWidth={1.75} />
+            <span className="uppercase tracking-[0.12em]">{link.label}</span>
           </Link>
         );
       })}

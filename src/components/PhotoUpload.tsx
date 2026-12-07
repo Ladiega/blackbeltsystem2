@@ -84,50 +84,54 @@ export default function PhotoUpload({ alumnoId, fotoUrl, onFotoActualizada }: Ph
   }
 
   return (
-    <div className="relative shrink-0">
+    <div className="w-full max-w-[190px]">
       <div
-        className={`w-20 h-20 sm:w-24 sm:h-24 rounded-xl overflow-hidden border-2 border-zinc-700 flex items-center justify-center cursor-pointer transition-all hover:border-red-500 ${
-          subiendo ? "opacity-50" : ""
+        className={`group relative flex aspect-square w-full cursor-pointer items-center justify-center overflow-hidden border border-border bg-surface transition-colors hover:border-foreground ${
+          subiendo ? "opacity-60" : ""
         }`}
         onClick={() => inputRef.current?.click()}
       >
         {preview ? (
-          <img src={preview} alt="Foto del alumno" className="w-full h-full object-cover" />
+          <img src={preview} alt="Foto del alumno" className="h-full w-full object-cover" />
         ) : (
-          <div className="flex flex-col items-center gap-1 text-zinc-500">
-            <Camera className="w-5 h-5 sm:w-6 sm:h-6" />
-            <span className="text-[10px]">Foto</span>
+          <div className="flex flex-col items-center gap-2 text-muted">
+            <Camera className="h-6 w-6" strokeWidth={1.5} />
+            <span className="label">Foto</span>
           </div>
         )}
 
         {subiendo && (
-          <div className="absolute inset-0 bg-black/50 rounded-xl flex items-center justify-center">
-            <div className="w-6 h-6 border-2 border-white border-t-transparent rounded-full animate-spin" />
+          <div className="absolute inset-0 flex items-center justify-center bg-foreground/40">
+            <div className="h-6 w-6 animate-spin rounded-full border-2 border-background border-t-transparent" />
           </div>
         )}
       </div>
 
-      <div className="flex gap-1 mt-1.5 justify-center sm:absolute sm:-bottom-1 sm:-right-1 sm:justify-start sm:mt-0 sm:opacity-0 sm:group-hover:opacity-100 sm:transition-opacity">
+      <div className="mt-2 flex gap-2">
         <button
+          type="button"
           onClick={(e) => {
             e.stopPropagation();
             inputRef.current?.click();
           }}
-          className="w-6 h-6 rounded-full bg-red-600 flex items-center justify-center text-white hover:bg-red-700 transition-colors"
+          className="btn btn-secondary h-8 flex-1 px-2 text-xs"
           title="Cambiar foto"
         >
-          <Upload className="w-3 h-3" />
+          <Upload className="h-3.5 w-3.5" strokeWidth={1.75} />
+          Cambiar
         </button>
         {preview && (
           <button
+            type="button"
             onClick={(e) => {
               e.stopPropagation();
               eliminarFoto();
             }}
-            className="w-6 h-6 rounded-full bg-zinc-600 flex items-center justify-center text-white hover:bg-zinc-700 transition-colors"
+            className="btn-icon h-8 w-8"
             title="Eliminar foto"
+            aria-label="Eliminar foto"
           >
-            <X className="w-3 h-3" />
+            <X className="h-3.5 w-3.5" strokeWidth={1.75} />
           </button>
         )}
       </div>

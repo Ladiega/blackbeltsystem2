@@ -1,6 +1,10 @@
 export type ColorCinturon = "blanco" | "azul" | "violeta" | "marron" | "negro";
 
-export type Grado = 1 | 2 | 3 | 4;
+export type Grado = 0 | 1 | 2 | 3 | 4;
+
+export const GRADOS: Grado[] = [0, 1, 2, 3, 4];
+
+export const GRADOS_POR_CINTURON = GRADOS.length;
 
 export type RolUsuario = "admin" | "instructor";
 
@@ -61,42 +65,31 @@ export const ORDEN_CINTURONES: { color: ColorCinturon; nombre: string; siguiente
 
 export function getIndiceGlobal(color: ColorCinturon, grado: Grado): number {
   const base = ORDEN_CINTURONES.findIndex((c) => c.color === color);
-  return base * 4 + (grado - 1);
+  return base * GRADOS_POR_CINTURON + grado;
 }
 
 export function getTotalGrados(): number {
-  return ORDEN_CINTURONES.length * 4;
-}
-
-export function getColorHex(color: ColorCinturon): string {
-  const colores: Record<ColorCinturon, string> = {
-    blanco: "#f5f5f5",
-    azul: "#2563eb",
-    violeta: "#7c3aed",
-    marron: "#92400e",
-    negro: "#171717",
-  };
-  return colores[color];
+  return ORDEN_CINTURONES.length * GRADOS_POR_CINTURON;
 }
 
 export function getColorTailwind(color: ColorCinturon): string {
   const colores: Record<ColorCinturon, string> = {
-    blanco: "bg-gray-100 border-gray-300 text-gray-800",
-    azul: "bg-blue-600 text-white",
-    violeta: "bg-violet-600 text-white",
-    marron: "bg-amber-800 text-white",
-    negro: "bg-neutral-900 text-white border border-neutral-600",
+    blanco: "bg-belt-blanco text-foreground border border-border",
+    azul: "bg-belt-azul text-paper",
+    violeta: "bg-belt-violeta text-paper",
+    marron: "bg-belt-marron text-paper",
+    negro: "bg-belt-negro text-background",
   };
   return colores[color];
 }
 
 export function getColorTexto(color: ColorCinturon): string {
   const colores: Record<ColorCinturon, string> = {
-    blanco: "text-gray-600",
-    azul: "text-blue-600",
-    violeta: "text-violet-600",
-    marron: "text-amber-800",
-    negro: "text-neutral-400",
+    blanco: "text-foreground",
+    azul: "text-belt-azul",
+    violeta: "text-belt-violeta",
+    marron: "text-belt-marron",
+    negro: "text-foreground",
   };
   return colores[color];
 }

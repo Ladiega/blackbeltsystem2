@@ -1,56 +1,111 @@
 @import "tailwindcss";
 
+@theme {
+  --color-background: #f5f3ed;
+  --color-surface: #e5e1d8;
+  --color-foreground: #22221f;
+  --color-accent: #a43d2d;
+  --color-accent-strong: #8a3225;
+  --color-muted: #64635b;
+  --color-border: #d5d0c6;
+  --color-paper: #ffffff;
+  --color-success: #3f6b4a;
+
+  --color-belt-blanco: #ffffff;
+  --color-belt-azul: #345f94;
+  --color-belt-violeta: #72548c;
+  --color-belt-marron: #79513c;
+  --color-belt-negro: #22221f;
+
+  --radius-xs: 2px;
+}
+
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-ibm-plex-sans);
+  --font-mono: var(--font-ibm-plex-mono);
 }
 
-:root {
-  --background: #0f0f0f;
-  --foreground: #e4e4e7;
-  --sidebar-bg: #18181b;
-  --card-bg: #27272a;
-  --accent: #dc2626;
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+  }
+
+  ::selection {
+    background: var(--color-accent);
+    color: var(--color-paper);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
-}
+@layer components {
+  .eyebrow {
+    @apply font-mono text-[11px] uppercase tracking-[0.18em] text-muted;
+  }
 
-.cinturon-blanco {
-  background: linear-gradient(135deg, #f5f5f5, #d4d4d4);
-  border: 2px solid #a3a3a3;
-}
+  .label {
+    @apply font-mono text-[11px] uppercase tracking-[0.14em] text-muted;
+  }
 
-.cinturon-azul {
-  background: linear-gradient(135deg, #2563eb, #1d4ed8);
-}
+  .page-title {
+    @apply text-[28px] font-semibold leading-[1.1] tracking-[-0.02em] text-foreground md:text-[32px];
+  }
 
-.cinturon-violeta {
-  background: linear-gradient(135deg, #7c3aed, #6d28d9);
-}
+  .section-title {
+    @apply text-lg font-semibold leading-snug tracking-[-0.01em] text-foreground md:text-[22px];
+  }
 
-.cinturon-marron {
-  background: linear-gradient(135deg, #92400e, #78350f);
-}
+  .stat-number {
+    @apply font-mono text-[32px] font-medium leading-none tracking-[-0.03em] text-foreground md:text-[40px];
+  }
 
-.cinturon-negro {
-  background: linear-gradient(135deg, #1a1a1a, #0a0a0a);
-  border: 2px solid #404040;
-}
+  .rule {
+    @apply h-px w-full bg-border;
+  }
 
-.progress-bar-track {
-  background: #27272a;
-  border-radius: 9999px;
-  overflow: hidden;
-}
+  .field {
+    @apply w-full rounded-[2px] border border-border bg-paper px-3 py-2.5 text-sm text-foreground placeholder:text-muted transition-colors;
+  }
 
-.progress-bar-fill {
-  height: 100%;
-  border-radius: 9999px;
-  transition: width 0.8s ease-in-out;
+  .field:focus {
+    @apply border-foreground outline-none;
+    box-shadow: inset 0 -2px 0 var(--color-accent);
+  }
+
+  .btn {
+    @apply inline-flex h-10 items-center justify-center gap-2 rounded-[2px] border px-4 text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-40;
+  }
+
+  .btn-primary {
+    @apply border-foreground bg-foreground text-background hover:border-accent hover:bg-accent;
+  }
+
+  .btn-secondary {
+    @apply border-border bg-transparent text-foreground hover:border-foreground hover:bg-surface;
+  }
+
+  .btn-accent {
+    @apply border-accent bg-accent text-paper hover:border-accent-strong hover:bg-accent-strong;
+  }
+
+  .btn-icon {
+    @apply inline-flex h-9 w-9 items-center justify-center rounded-[2px] border border-border text-muted transition-colors hover:border-foreground hover:text-foreground;
+  }
+
+  .pattern {
+    background-image: url("/images/blackbelt-pattern.svg");
+    background-repeat: repeat;
+    background-size: 256px 128px;
+  }
 }
