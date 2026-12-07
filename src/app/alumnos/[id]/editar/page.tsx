@@ -5,7 +5,7 @@ import { useRouter, useParams } from "next/navigation";
 import { ArrowLeft, Save, AlertTriangle } from "lucide-react";
 import Link from "next/link";
 import { supabase } from "@/libs/supabase";
-import { ORDEN_CINTURONES, type Alumno } from "@/libs/types";
+import { GRADOS, ORDEN_CINTURONES, type Alumno } from "@/libs/types";
 
 export default function EditarAlumno() {
   const router = useRouter();
@@ -26,7 +26,7 @@ export default function EditarAlumno() {
     email: "",
     eps: "",
     color_cinturon: "blanco",
-    grado: "1",
+    grado: "0",
     activo: true,
   });
 
@@ -106,17 +106,17 @@ export default function EditarAlumno() {
 
   if (cargando) {
     return (
-      <div className="flex items-center justify-center min-h-[60vh]">
-        <div className="w-8 h-8 border-2 border-red-600 border-t-transparent rounded-full animate-spin" />
+      <div className="flex min-h-[60vh] items-center justify-center">
+        <div className="h-8 w-8 animate-spin rounded-full border-2 border-accent border-t-transparent" />
       </div>
     );
   }
 
   if (!alumno) {
     return (
-      <div className="text-center py-20">
-        <h2 className="text-xl font-semibold text-white mb-2">Alumno no encontrado</h2>
-        <Link href="/alumnos" className="text-red-400 hover:text-red-300">
+      <div className="mx-auto max-w-2xl py-20 text-center">
+        <h2 className="section-title">Alumno no encontrado</h2>
+        <Link href="/alumnos" className="mt-3 inline-block text-sm text-accent hover:underline">
           Volver a la lista
         </Link>
       </div>
@@ -124,120 +124,150 @@ export default function EditarAlumno() {
   }
 
   return (
-    <div className="max-w-2xl mx-auto">
-      <div className="mb-6 md:mb-8">
-        <Link
-          href={`/alumnos/${id}`}
-          className="inline-flex items-center gap-2 text-zinc-400 hover:text-white transition-colors mb-4"
-        >
-          <ArrowLeft className="w-4 h-4" />
-          Volver al perfil
-        </Link>
-        <h1 className="text-2xl md:text-3xl font-bold text-white">Editar Alumno</h1>
-        <p className="text-zinc-400 mt-1">
+    <div className="mx-auto max-w-2xl">
+      <Link
+        href={`/alumnos/${id}`}
+        className="label inline-flex items-center gap-2 transition-colors hover:text-foreground"
+      >
+        <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.75} />
+        Volver al perfil
+      </Link>
+
+      <header className="mt-6 border-b border-border pb-6">
+        <p className="eyebrow">Edición</p>
+        <h1 className="page-title mt-2">Editar alumno</h1>
+        <p className="mt-2 text-sm text-muted">
           {alumno.nombre} {alumno.apellido}
         </p>
-      </div>
+      </header>
 
       {guardado ? (
-        <div className="bg-green-600/10 border border-green-600/30 rounded-xl p-8 text-center">
-          <div className="w-16 h-16 rounded-full bg-green-600/20 flex items-center justify-center mx-auto mb-4">
-            <Save className="w-8 h-8 text-green-400" />
+        <div className="mt-8 border border-border bg-paper p-8 text-center">
+          <div className="mx-auto flex h-12 w-12 items-center justify-center border border-foreground">
+            <Save className="h-5 w-5 text-foreground" strokeWidth={1.75} />
           </div>
-          <h2 className="text-xl font-semibold text-white mb-2">Cambios Guardados</h2>
-          <p className="text-zinc-400">Redirigiendo al perfil del alumno...</p>
+          <h2 className="section-title mt-4">Cambios guardados</h2>
+          <p className="mt-2 text-sm text-muted">Redirigiendo al perfil del alumno...</p>
         </div>
       ) : (
-        <form onSubmit={handleGuardarClick} className="bg-[#27272a] rounded-xl border border-zinc-800 p-6 space-y-5">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-            <div>
-              <label className="block text-sm font-medium text-zinc-300 mb-2">Nombre *</label>
-              <input
-                type="text"
-                name="nombre"
-                value={form.nombre}
-                onChange={handleChange}
-                className="w-full bg-zinc-800 border border-zinc-700 rounded-lg px-4 py-3 text-white placeholder-zinc-500 focus:outline-none focus:border-red-500 transition-colors"
-                required
-              />
-            </div>
-            <div>
-              <label className="block text-sm font-medium text-zinc-300 mb-2">Apellido *</label>
-              <input
-                type="text"
-                name="apellido"
-                value={form.apellido}
-                onChange={handleChange}
-                className="w-full bg-zinc-800 border border-zinc-700 rounded-lg px-4 py-3 text-white placeholder-zinc-500 focus:outline-none focus:border-red-500 transition-colors"
-                required
-              />
-            </div>
-          </div>
+        <form onSubmit={handleGuardarClick}>
+          <fieldset className="border-b border-border py-6">
+            <legend className="label mb-4">Datos personales</legend>
 
-          <div>
-            <label className="block text-sm font-medium text-zinc-300 mb-2">Número de Identificación *</label>
-            <input
-              type="text"
-              name="identificacion"
-              value={form.identificacion}
-              onChange={handleChange}
-              className="w-full bg-zinc-800 border border-zinc-700 rounded-lg px-4 py-3 text-white placeholder-zinc-500 focus:outline-none focus:border-red-500 transition-colors"
-              required
-            />
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-            <div>
-              <label className="block text-sm font-medium text-zinc-300 mb-2">Celular</label>
-              <input
-                type="tel"
-                name="celular"
-                value={form.celular}
-                onChange={handleChange}
-                className="w-full bg-zinc-800 border border-zinc-700 rounded-lg px-4 py-3 text-white placeholder-zinc-500 focus:outline-none focus:border-red-500 transition-colors"
-              />
-            </div>
-            <div>
-              <label className="block text-sm font-medium text-zinc-300 mb-2">Email</label>
-              <input
-                type="email"
-                name="email"
-                value={form.email}
-                onChange={handleChange}
-                className="w-full bg-zinc-800 border border-zinc-700 rounded-lg px-4 py-3 text-white placeholder-zinc-500 focus:outline-none focus:border-red-500 transition-colors"
-              />
-            </div>
-          </div>
-
-          <div>
-            <label className="block text-sm font-medium text-zinc-300 mb-2">EPS</label>
-            <select
-              name="eps"
-              value={form.eps}
-              onChange={handleChange}
-              className="w-full bg-zinc-800 border border-zinc-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-red-500 transition-colors"
-            >
-              <option value="">Selecciona una EPS</option>
-              <option value="SURA">SURA</option>
-              <option value="Sanitas">Sanitas</option>
-              <option value="Compensar">Compensar</option>
-              <option value="EPS Sur">EPS Sur</option>
-              <option value="Nueva EPS">Nueva EPS</option>
-              <option value="Coomeva">Coomeva</option>
-              <option value="Famisanar">Famisanar</option>
-            </select>
-          </div>
-
-          <div className="border-t border-zinc-700 pt-5">
-            <p className="text-sm text-zinc-400 mb-4">Nivel en la academia</p>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
               <div>
-                <label className="block text-sm font-medium text-zinc-300 mb-2">Cinturón</label>
+                <label htmlFor="nombre" className="label mb-2 block">
+                  Nombre *
+                </label>
+                <input
+                  id="nombre"
+                  type="text"
+                  name="nombre"
+                  value={form.nombre}
+                  onChange={handleChange}
+                  className="field"
+                  required
+                />
+              </div>
+
+              <div>
+                <label htmlFor="apellido" className="label mb-2 block">
+                  Apellido *
+                </label>
+                <input
+                  id="apellido"
+                  type="text"
+                  name="apellido"
+                  value={form.apellido}
+                  onChange={handleChange}
+                  className="field"
+                  required
+                />
+              </div>
+            </div>
+
+            <div className="mt-5">
+              <label htmlFor="identificacion" className="label mb-2 block">
+                Número de identificación *
+              </label>
+              <input
+                id="identificacion"
+                type="text"
+                name="identificacion"
+                value={form.identificacion}
+                onChange={handleChange}
+                className="field font-mono"
+                required
+              />
+            </div>
+
+            <div className="mt-5 grid grid-cols-1 gap-5 md:grid-cols-2">
+              <div>
+                <label htmlFor="celular" className="label mb-2 block">
+                  Celular
+                </label>
+                <input
+                  id="celular"
+                  type="tel"
+                  name="celular"
+                  value={form.celular}
+                  onChange={handleChange}
+                  className="field font-mono"
+                />
+              </div>
+
+              <div>
+                <label htmlFor="email" className="label mb-2 block">
+                  Correo
+                </label>
+                <input
+                  id="email"
+                  type="email"
+                  name="email"
+                  value={form.email}
+                  onChange={handleChange}
+                  className="field"
+                />
+              </div>
+            </div>
+
+            <div className="mt-5">
+              <label htmlFor="eps" className="label mb-2 block">
+                EPS
+              </label>
+              <select
+                id="eps"
+                name="eps"
+                value={form.eps}
+                onChange={handleChange}
+                className="field"
+              >
+                <option value="">Selecciona una EPS</option>
+                <option value="SURA">SURA</option>
+                <option value="Sanitas">Sanitas</option>
+                <option value="Compensar">Compensar</option>
+                <option value="EPS Sur">EPS Sur</option>
+                <option value="Nueva EPS">Nueva EPS</option>
+                <option value="Coomeva">Coomeva</option>
+                <option value="Famisanar">Famisanar</option>
+              </select>
+            </div>
+          </fieldset>
+
+          <fieldset className="border-b border-border py-6">
+            <legend className="label mb-4">Nivel en la academia</legend>
+
+            <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+              <div>
+                <label htmlFor="color_cinturon" className="label mb-2 block">
+                  Cinturón
+                </label>
                 <select
+                  id="color_cinturon"
                   name="color_cinturon"
                   value={form.color_cinturon}
                   onChange={handleChange}
-                  className="w-full bg-zinc-800 border border-zinc-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-red-500 transition-colors"
+                  className="field"
                 >
                   {ORDEN_CINTURONES.map((c) => (
                     <option key={c.color} value={c.color}>
@@ -246,55 +276,58 @@ export default function EditarAlumno() {
                   ))}
                 </select>
               </div>
+
               <div>
-                <label className="block text-sm font-medium text-zinc-300 mb-2">Grado</label>
+                <label htmlFor="grado" className="label mb-2 block">
+                  Grado
+                </label>
                 <select
+                  id="grado"
                   name="grado"
                   value={form.grado}
                   onChange={handleChange}
-                  className="w-full bg-zinc-800 border border-zinc-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-red-500 transition-colors"
+                  className="field font-mono"
                 >
-                  <option value="1">1° Grado</option>
-                  <option value="2">2° Grado</option>
-                  <option value="3">3° Grado</option>
-                  <option value="4">4° Grado</option>
+                  {GRADOS.map((grado) => (
+                    <option key={grado} value={grado}>
+                      {grado}° Grado
+                    </option>
+                  ))}
                 </select>
               </div>
             </div>
-          </div>
+          </fieldset>
 
-          <div className="border-t border-zinc-700 pt-5">
-            <label className="flex items-center gap-3 cursor-pointer">
+          <div className="border-b border-border py-5">
+            <label className="flex cursor-pointer items-center gap-3">
               <input
                 type="checkbox"
                 name="activo"
                 checked={form.activo}
                 onChange={handleChange}
-                className="w-5 h-5 rounded border-zinc-600 bg-zinc-800 text-red-600 focus:ring-red-500"
+                className="h-4 w-4 rounded-[2px] border-border accent-accent"
               />
-              <span className="text-sm text-zinc-300">Alumno activo</span>
+              <span className="text-sm text-foreground">Alumno activo</span>
             </label>
           </div>
 
           {error && (
-            <div className="bg-red-600/10 border border-red-600/30 rounded-lg px-4 py-3">
-              <p className="text-sm text-red-400">{error}</p>
+            <div role="alert" className="mt-5 border-l-2 border-accent bg-accent/5 px-4 py-3">
+              <p className="text-sm text-accent">{error}</p>
             </div>
           )}
 
-          <div className="flex gap-3 pt-4">
+          <div className="flex flex-col gap-3 pt-6 sm:flex-row">
             <button
               type="submit"
               disabled={!form.nombre || !form.apellido || !form.identificacion || guardando}
-              className="flex-1 flex items-center justify-center gap-2 bg-red-600 hover:bg-red-700 disabled:bg-zinc-700 disabled:cursor-not-allowed text-white px-4 py-3 rounded-lg font-medium transition-colors"
+              className="btn btn-primary flex-1"
             >
-              <Save className="w-5 h-5" />
-              Guardar Cambios
+              <Save className="h-4 w-4" strokeWidth={1.75} />
+              Guardar cambios
             </button>
-            <Link
-              href={`/alumnos/${id}`}
-              className="px-6 py-3 rounded-lg border border-zinc-700 text-zinc-300 hover:bg-zinc-800 transition-colors"
-            >
+
+            <Link href={`/alumnos/${id}`} className="btn btn-secondary">
               Cancelar
             </Link>
           </div>
@@ -302,27 +335,37 @@ export default function EditarAlumno() {
       )}
 
       {mostrarConfirmacion && (
-        <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-50 p-4">
-          <div className="bg-[#27272a] rounded-xl border border-zinc-800 p-6 w-full max-w-sm">
-            <div className="flex items-center gap-3 mb-4">
-              <div className="w-10 h-10 rounded-full bg-amber-600/15 flex items-center justify-center">
-                <AlertTriangle className="w-5 h-5 text-amber-500" />
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-foreground/50 p-4">
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="titulo-confirmacion"
+            className="w-full max-w-sm border border-border bg-background p-6"
+          >
+            <div className="flex items-center gap-3">
+              <div className="flex h-9 w-9 items-center justify-center border border-accent text-accent">
+                <AlertTriangle className="h-4 w-4" strokeWidth={1.75} />
               </div>
-              <h3 className="text-lg font-semibold text-white">Confirmar cambios</h3>
+              <h3 id="titulo-confirmacion" className="section-title">
+                Confirmar cambios
+              </h3>
             </div>
-            <p className="text-sm text-zinc-400 mb-6">
-              ¿Estás seguro de que quieres guardar los cambios de <strong className="text-white">{form.nombre} {form.apellido}</strong>?
+
+            <p className="mt-4 text-sm text-muted">
+              ¿Estás seguro de que quieres guardar los cambios de{" "}
+              <strong className="font-medium text-foreground">
+                {form.nombre} {form.apellido}
+              </strong>
+              ?
             </p>
-            <div className="flex gap-3">
-              <button
-                onClick={confirmarGuardar}
-                className="flex-1 bg-red-600 hover:bg-red-700 text-white py-2.5 rounded-lg font-medium transition-colors"
-              >
+
+            <div className="mt-6 flex gap-2">
+              <button onClick={confirmarGuardar} className="btn btn-primary flex-1">
                 Sí, guardar
               </button>
               <button
                 onClick={() => setMostrarConfirmacion(false)}
-                className="flex-1 border border-zinc-700 text-zinc-300 hover:bg-zinc-800 py-2.5 rounded-lg font-medium transition-colors"
+                className="btn btn-secondary flex-1"
               >
                 Cancelar
               </button>

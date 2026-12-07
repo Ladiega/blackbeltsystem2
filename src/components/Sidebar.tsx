@@ -1,55 +1,73 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Home, Users, UserPlus, Shield } from "lucide-react";
+import { Home, Users, UserPlus } from "lucide-react";
 
 const links = [
   { href: "/", label: "Dashboard", icon: Home },
   { href: "/alumnos", label: "Alumnos", icon: Users },
-  { href: "/alumnos/nuevo", label: "Nuevo Alumno", icon: UserPlus },
+  { href: "/alumnos/nuevo", label: "Nuevo alumno", icon: UserPlus },
 ];
 
 export default function Sidebar() {
   const pathname = usePathname();
 
   return (
-    <aside className="w-64 min-h-screen bg-[#18181b] border-r border-zinc-800 flex flex-col shrink-0">
-      <div className="p-6 border-b border-zinc-800">
-        <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-lg bg-red-600 flex items-center justify-center">
-            <Shield className="w-6 h-6 text-white" />
-          </div>
-          <div>
-            <h1 className="text-lg font-bold text-white">Black Belt</h1>
-            <p className="text-xs text-zinc-400">Sistema de Gestión</p>
-          </div>
-        </div>
+    <aside className="sticky top-14 hidden h-[calc(100vh-3.5rem)] w-64 shrink-0 flex-col border-r border-border bg-surface md:flex">
+      <div className="border-b border-border px-6 py-7">
+        <Link href="/" className="block" aria-label="Black Belt System - Inicio">
+          <Image
+            src="/images/blackbelt-system.svg"
+            alt="Black Belt System"
+            width={350}
+            height={80}
+            className="h-auto w-[170px]"
+            priority
+          />
+        </Link>
+        <p className="label mt-4">Academia de Jiu-Jitsu</p>
       </div>
 
-      <nav className="flex-1 p-4 space-y-1">
-        {links.map((link) => {
-          const isActive = pathname === link.href;
-          const Icon = link.icon;
-          return (
-            <Link
-              key={link.href}
-              href={link.href}
-              className={`flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium transition-colors ${
-                isActive
-                  ? "bg-red-600/15 text-red-500"
-                  : "text-zinc-400 hover:text-white hover:bg-zinc-800"
-              }`}
-            >
-              <Icon className="w-5 h-5" />
-              {link.label}
-            </Link>
-          );
-        })}
+      <nav className="flex-1 px-4 py-6" aria-label="Navegación principal">
+        <p className="label px-3 pb-3">Navegación</p>
+        <ul className="space-y-1">
+          {links.map((link) => {
+            const isActive = pathname === link.href;
+            const Icon = link.icon;
+            return (
+              <li key={link.href}>
+                <Link
+                  href={link.href}
+                  aria-current={isActive ? "page" : undefined}
+                  className={`relative flex items-center gap-3 px-3 py-2.5 text-sm transition-colors ${
+                    isActive
+                      ? "font-medium text-foreground"
+                      : "text-muted hover:text-foreground"
+                  }`}
+                >
+                  {isActive && (
+                    <span
+                      aria-hidden="true"
+                      className="absolute inset-y-1 left-0 w-[3px] bg-accent"
+                    />
+                  )}
+                  <Icon className="h-4 w-4" strokeWidth={1.75} />
+                  {link.label}
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
       </nav>
 
-      <div className="p-4 border-t border-zinc-800">
-        <p className="text-xs text-zinc-600 text-center">Proyecto Final SENA</p>
+      <div className="relative overflow-hidden border-t border-border px-6 py-5">
+        <div
+          aria-hidden="true"
+          className="pattern pointer-events-none absolute -right-4 bottom-0 h-16 w-28 opacity-50"
+        />
+        <p className="label relative">SENA · Proyecto final</p>
       </div>
     </aside>
   );
